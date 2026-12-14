@@ -2,7 +2,7 @@ name: keenu-capital CI
 # Every push to master builds the Astro site and uploads it as
 # bazaar-artifacts-store/prod/stable/keenu-capital/<name>-<version>-<sha>.zip.
 # The deploy itself is the version in bazaar-services-artifacts
-# manifest/frontend-deployment/keenu-capital/values.yml.
+# manifest/frontend-deployment/keenu-capital/values.yaml.
 on:
   push:
     branches: [master]
@@ -16,4 +16,4 @@ jobs:
       build_output_dir: dist
       node_version: "24" # Astro needs Node 22 or newer
       update_manifest: false
-      manifest_values_path: manifest/frontend-deployment/keenu-capital/values.yml
+      manifest_values_path: manifest/frontend-deployment/keenu-capital/values.yaml
