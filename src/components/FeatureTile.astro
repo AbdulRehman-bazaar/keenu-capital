@@ -1,0 +1,16 @@
+---
+// One "What you can finance" tile.
+import DotIcon from "./DotIcon.astro";
+import type { Feature } from "../data/content";
+
+interface Props {
+  feature: Feature;
+}
+
+const { feature } = Astro.props;
+---
+<article class={`feature ${feature.slot} reveal`}>
+  <DotIcon class="feature-icon" points={feature.icon} size={32} radius={1.4} />
+  <h3>{feature.title.map((line, i) => <>{i > 0 && <br />}{line}</>)}</h3>
+  <p>{feature.text}</p>
+</article>

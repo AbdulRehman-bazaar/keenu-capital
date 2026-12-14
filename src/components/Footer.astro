@@ -1,0 +1,24 @@
+---
+import Brand from "./Brand.astro";
+import GlassBackdrop from "./GlassBackdrop.astro";
+import { LENDER } from "../data/company";
+
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <GlassBackdrop class="footer-bg" />
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <Brand class="brand-footer" />
+      <p class="footer-legal">
+        Keenu Capital financing is provided by {LENDER.name}, licensed by the Securities
+        and Exchange Commission of Pakistan under Licence No. {LENDER.licenceNo}. All
+        financing is subject to eligibility, approval and the terms of your financing agreement.
+      </p>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© {year} {LENDER.name}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,17 @@
+---
+// The dotted icons used across the page: small circles at the given points.
+import type { DotIcon } from "../data/content";
+
+interface Props {
+  points: DotIcon;
+  class: string;
+  /** viewBox size (square) */
+  size: number;
+  radius: number;
+}
+
+const { points, class: className, size, radius } = Astro.props;
+---
+<svg class={className} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+  <g class="dots">{points.map(([cx, cy]) => <circle cx={cx} cy={cy} r={radius} />)}</g>
+</svg>

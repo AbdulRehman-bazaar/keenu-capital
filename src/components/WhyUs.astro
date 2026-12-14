@@ -1,0 +1,20 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+import { LABEL_ICONS, REASONS } from "../data/content";
+---
+<section class="split" aria-labelledby="why-title">
+  <SectionLabel icon={LABEL_ICONS.why} lines={["Why Keenu", "Capital"]} />
+
+  <div class="split-body">
+    <h2 class="section-title reveal" id="why-title">Financing that understands your business.</h2>
+
+    <ul class="why-list">
+      {REASONS.map((reason) => (
+        <li class="reveal">
+          <h3>{reason.title}</h3>
+          <p>{reason.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+// The complaints dialog, opened from the About panel (scripts/dialogs.ts).
+import { COMPLAINTS, LENDER } from "../data/company";
+---
+<dialog class="modal" id="complaints-modal" aria-labelledby="complaints-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 class="modal-title" id="complaints-title">Complaints</h2>
+      <button class="modal-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>We take every concern seriously. To raise a complaint, contact our Complaints Officer:</p>
+      <dl class="facts">
+        <div><dt>Email</dt><dd><a class="text-link" href={`mailto:${COMPLAINTS.email}`}>{COMPLAINTS.email}</a></dd></div>
+        <div><dt>Phone</dt><dd><a class="text-link" href={`tel:${COMPLAINTS.phoneE164}`}>{COMPLAINTS.phoneDisplay}</a></dd></div>
+        <div><dt>In writing</dt><dd>Complaints Officer, {LENDER.name}, {LENDER.address}</dd></div>
+      </dl>
+      <p>We will acknowledge your complaint within {COMPLAINTS.acknowledgeDays} working days and aim to resolve it within {COMPLAINTS.resolveDays} working days.</p>
+      <p>
+        If you are not satisfied with our response, you may lodge a complaint with the
+        {LENDER.regulator} through its Service Desk Management
+        System at <a class="text-link" href={COMPLAINTS.regulatorDeskUrl} target="_blank" rel="noopener noreferrer">{COMPLAINTS.regulatorDeskLabel}<span class="visually-hidden"> (opens in a new tab)</span></a>.
+      </p>
+    </div>
+  </div>
+</dialog>

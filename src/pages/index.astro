@@ -1,0 +1,57 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Brand from "../components/Brand.astro";
+import GlassBackdrop from "../components/GlassBackdrop.astro";
+import Finance from "../components/Finance.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import WhyUs from "../components/WhyUs.astro";
+import About from "../components/About.astro";
+import Footer from "../components/Footer.astro";
+import ComplaintsDialog from "../components/ComplaintsDialog.astro";
+import { LENDER } from "../data/company";
+---
+<Layout
+  title="Keenu Capital — Financing for businesses that trade with Keenu"
+  description="Keenu Capital offers financing to restaurants and merchants who trade with Keenu, so you can invest in stock, equipment and growth. Provided by BZ Finance Limited, licensed by the SECP."
+>
+  <header class="header" id="header">
+    <Brand priority />
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <GlassBackdrop class="hero-bg" />
+      <h1 class="hero-title reveal" id="hero-title">Grow your business on the strength of your sales.</h1>
+    </section>
+
+    <div class="sheet-wrap">
+      <div class="sheet">
+        <i class="corner tl"></i><i class="corner tr"></i>
+
+        <section class="intro" aria-label="About Keenu Capital">
+          <p class="intro-text reveal">
+            Keenu Capital offers financing to restaurants and merchants who trade with Keenu,
+            so you can invest in stock, equipment and growth.
+          </p>
+          <p class="intro-note reveal">
+            Financing is provided by {LENDER.name}, licensed by the Securities and Exchange
+            Commission of Pakistan (Licence No. {LENDER.licenceNo}), and is subject to
+            eligibility and approval.
+          </p>
+        </section>
+
+        <hr class="rule" />
+        <Finance />
+        <hr class="rule" />
+        <HowItWorks />
+        <hr class="rule" />
+        <WhyUs />
+        <hr class="rule" />
+        <About />
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+  <ComplaintsDialog />
+</Layout>

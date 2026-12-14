@@ -1,0 +1,14 @@
+---
+// The violet fluted-glass background behind the hero and the footer. scripts/flutes.ts fills
+// the [data-flutes] strip.
+interface Props {
+  class: "hero-bg" | "footer-bg";
+}
+
+const { class: className } = Astro.props;
+---
+<div class={className} aria-hidden="true">
+  <div class="hero-gradient"></div>
+  <div class="hero-flutes" data-flutes></div>
+  <div class="hero-grain"></div>
+</div>

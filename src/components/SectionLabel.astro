@@ -1,0 +1,17 @@
+---
+// The small dotted label at the left of a split section, e.g. "How it works".
+import DotIcon from "./DotIcon.astro";
+import type { DotIcon as Points } from "../data/content";
+
+interface Props {
+  icon: Points;
+  /** The label's two lines. */
+  lines: readonly [string, string];
+}
+
+const { icon, lines } = Astro.props;
+---
+<div class="label reveal">
+  <DotIcon class="label-icon" points={icon} size={24} radius={1.2} />
+  <span>{lines[0]} <br />{lines[1]}</span>
+</div>

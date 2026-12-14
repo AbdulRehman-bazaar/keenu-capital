@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Brand from "../components/Brand.astro";
+import GlassBackdrop from "../components/GlassBackdrop.astro";
+---
+<Layout title="Page not found — Keenu Capital" description="This page does not exist." noindex>
+  <header class="header" id="header">
+    <a href="/" aria-label="Keenu Capital home"><Brand priority /></a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <GlassBackdrop class="hero-bg" />
+      <h1 class="hero-title" id="hero-title">This page doesn't exist.</h1>
+      <p class="hero-back"><a href="/">Back to Keenu Capital</a></p>
+    </section>
+  </main>
+</Layout>

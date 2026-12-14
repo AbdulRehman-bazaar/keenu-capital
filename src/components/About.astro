@@ -1,0 +1,49 @@
+---
+// About the lender: a "Learn more" panel (scripts/learn-more.ts) with the regulated details,
+// the board and the way into the complaints dialog.
+import SectionLabel from "./SectionLabel.astro";
+import { LABEL_ICONS } from "../data/content";
+import { BOARD, LENDER } from "../data/company";
+
+const facts = [
+  { term: "Company", value: LENDER.name },
+  { term: "Licensing status", value: `Licensed by the ${LENDER.regulator}` },
+  { term: "Licence No.", value: LENDER.licenceNo },
+  { term: "Registered address", value: LENDER.address },
+];
+---
+<section class="split" aria-labelledby="about-title">
+  <SectionLabel icon={LABEL_ICONS.about} lines={["About BZ", "Finance Limited"]} />
+
+  <div class="split-body">
+    <h2 class="section-title reveal" id="about-title">Backed by a licensed, accountable lender.</h2>
+
+    <button class="learn-more reveal" type="button" aria-expanded="false" aria-controls="about-details">
+      <span class="learn-more-label">Learn more</span>
+      <span class="learn-more-icon" aria-hidden="true"></span>
+    </button>
+
+    <div class="expand" id="about-details" role="region" aria-labelledby="about-title" inert>
+      <div class="expand-inner">
+        <div class="about-details">
+          <dl class="facts">
+            {facts.map((fact) => <div><dt>{fact.term}</dt><dd>{fact.value}</dd></div>)}
+          </dl>
+          <div class="board-col">
+            <h3 class="info-sub">Board of Directors</h3>
+            <ul class="board">
+              {BOARD.map((member) => <li><span>{member.name}</span><span>{member.role}</span></li>)}
+            </ul>
+          </div>
+        </div>
+        <p class="complaints-line">
+          <span>We take every concern seriously.</span>
+          <button class="btn-tertiary" type="button" data-open="complaints-modal" aria-haspopup="dialog">
+            How to raise a complaint
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+          </button>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

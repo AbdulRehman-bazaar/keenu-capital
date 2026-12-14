@@ -1,0 +1,18 @@
+---
+// Keenu Capital wordmark with its "by BZ Finance Limited" line (header and footer).
+import { Image } from "astro:assets";
+import logo from "../assets/keenu-capital-logo.png";
+import { LENDER } from "../data/company";
+
+interface Props {
+  class?: string | undefined;
+  /** The header logo is above the fold; the footer's is not. */
+  priority?: boolean | undefined;
+}
+
+const { class: className, priority = false } = Astro.props;
+---
+<div class:list={["brand", className]}>
+  <Image class="brand-logo" src={logo} alt="Keenu Capital" widths={[154, 308, 462]} sizes="154px" loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : "auto"} />
+  <span class="brand-by">by {LENDER.name}</span>
+</div>
